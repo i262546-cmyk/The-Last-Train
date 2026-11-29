@@ -59,9 +59,12 @@ bool stringEquals(const char* a, const char* b) {
 
 // Prints a title with a line of = signs around it
 void printHeader(const char* title) {
-    cout << "\n==============================\n";
-    cout << "  " << title << "\n";
-    cout << "==============================\n";
+    if (title == nullptr) {
+        title = "";
+    }
+    std::cout << "\n==============================\n";
+    std::cout << "  " << title << "\n";
+    std::cout << "==============================\n";
 }
 
 // Clears the console screen

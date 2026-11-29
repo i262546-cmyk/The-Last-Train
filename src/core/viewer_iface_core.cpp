@@ -11,6 +11,8 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                      const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,
                      int emergencyTripsLeft) {
     printHeader("STATUS");
+        // never read more items than the inventory can hold
+    inventoryCount = clampInt(inventoryCount, 0, MAX_INVENTORY_CAPACITY);
 
     cout << "Location: Floor " << playerFloor << ", Room " << playerRoom << "\n";
     cout << "Energy: " << energy << "/" << MAX_ENERGY << "\n";
@@ -50,7 +52,8 @@ void renderRoomDetails(int floor, int room,
         cout << "Invalid room.\n";
         return;
     }
-
+        // never read more entities than a room can hold
+    entityCount = clampInt(entityCount, 0, MAX_ENTITIES_PER_ROOM);
     int shown = 0;
     for (int i = 0; i < entityCount; i++) {
         char symbol = roomEntities[f][r][i];
