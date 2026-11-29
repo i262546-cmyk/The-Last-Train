@@ -36,8 +36,10 @@ bool unlockFloor3Door(const char inventory[MAX_INVENTORY_CAPACITY], int inventor
 // marks it installed and awards points
 bool installFuseControlPanel(char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
                              bool objectives[NUM_OBJECTIVES], int& score) {
-    if (objectives[OBJ_FUSE_INSTALLED]) return false;           // already done
-    if (!hasItem(inventory, inventoryCount, ENT_FUSE)) return false; // no fuse
+    if (objectives[OBJ_FUSE_INSTALLED]){ return false;  
+             }         // already done
+    if (!hasItem(inventory, inventoryCount, ENT_FUSE)) {return false; // no fuse
+    }
 
     removeItem(inventory, inventoryCount, ENT_FUSE);
     objectives[OBJ_FUSE_INSTALLED] = true;
