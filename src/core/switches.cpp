@@ -1,4 +1,3 @@
-
 #include "switches.h"
 #include "util.h"
 #include "physics.h"
