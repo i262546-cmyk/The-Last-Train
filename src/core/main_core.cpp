@@ -1,17 +1,19 @@
+
 #include "simulator.h"
 #include "level.h"
 #include "logger.h"
 #include "viewer_iface.h"
 #include <iostream>
 
-int main() {
+int main()
+{
     // Player State Primitives
     int playerFloor = 1;
     int playerRoom = 1;
     int energy = INITIAL_ENERGY;
     int time = INITIAL_TIME;
     int score = INITIAL_SCORE;
-    
+
     char inventory[MAX_INVENTORY_CAPACITY];
     int inventoryCount = 0;
     int emergencyTripsLeft = 0;
@@ -27,14 +29,22 @@ int main() {
     const char* mapFile = "data/building.txt";
     const char* initStateFile = "data/initial-state.txt";
 
-    if (!loadBuildingMap(mapFile, horizontalConn, roomEntities, entityCounts)) {
-        std::cerr << "Error: Could not load " << mapFile << "\n";
+    if (!loadBuildingMap(mapFile, horizontalConn, roomEntities, entityCounts))
+    {
+        std::cout << "Error: Could not load " << mapFile << "\n";
         return 1;
     }
 
     if (!loadInitialState(initStateFile, playerFloor, playerRoom, energy, time, score,
-                          inventory, inventoryCount, objectives, emergencyTripsLeft)) {
-        std::cerr << "Error: Could not load " << initStateFile << "\n";
+                          inventory, inventoryCount, objectives, emergencyTripsLeft))
+    {
+        std::cout << "Error: Could not load " << initStateFile << "\n";
+        return 1;
+    }
+
+    if (!validateStartingRoom(playerFloor, playerRoom, horizontalConn))
+    {
+        std::cout << "Error: Invalid starting room\n";
         return 1;
     }
 
